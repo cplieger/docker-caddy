@@ -22,7 +22,7 @@ ARG X_NET_VERSION=v0.63.0
 # renovate: datasource=go depName=golang.org/x/crypto
 ARG X_CRYPTO_VERSION=v0.59.0
 # renovate: datasource=go depName=go.opentelemetry.io/otel/sdk/log
-ARG OTEL_SDK_LOG_VERSION=v1.47.0
+ARG OTEL_SDK_LOG_VERSION=v1.48.0
 # renovate: datasource=go depName=github.com/smallstep/certificates
 ARG SMALLSTEP_CERTIFICATES_VERSION=v0.30.3-0.20261105213751-6d5a251fbe01
 # XCADDY_SKIP_CLEANUP keeps the generated build module so its dependency graph can be walked
