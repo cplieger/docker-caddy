@@ -55,7 +55,7 @@ RUN sh /tmp/tests/smoke.sh
 # Asserts the freshly built probe runs on this arch and exits 1 for an unreachable URL: non-zero is what the HEALTHCHECK below rests on, and 1 rather than the 2 Docker's contract reserves.
 FROM base AS probe-builder
 # renovate: datasource=go depName=github.com/cplieger/go/health/v2
-ARG HEALTH_PROBE_VERSION=v2.0.0
+ARG HEALTH_PROBE_VERSION=v2.1.0-dev.1
 COPY LICENSE NOTICE /src/
 COPY scripts/collect-licenses.sh /usr/local/bin/collect-licenses.sh
 WORKDIR /src
