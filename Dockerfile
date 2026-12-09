@@ -67,7 +67,7 @@ RUN --mount=type=cache,target=/go/pkg/mod \
     && GOFLAGS=-mod=mod go get "github.com/cplieger/go/health/v2/probe/cmd/probe@${HEALTH_PROBE_VERSION}" \
     && sh /usr/local/bin/collect-licenses.sh --name docker-caddy github.com/cplieger/go/health/v2/probe/cmd/probe
 
-FROM caddy:2.11@sha256:4851e54a46b206517c574821bb5cc67f170d2156041e9fbc4c9193b45e84a75b AS donor
+FROM caddy:2.11@sha256:05d7be1eb161002c57802c6e55758fb833decec4de0ad085a91306d42c7dba41 AS donor
 
 FROM donor AS donor-contract
 ARG CADDY_WORKDIR
