@@ -20,7 +20,7 @@ COPY scripts/collect-licenses.sh /usr/local/bin/collect-licenses.sh
 # renovate: datasource=go depName=golang.org/x/net
 ARG X_NET_VERSION=v0.64.0
 # renovate: datasource=go depName=golang.org/x/crypto
-ARG X_CRYPTO_VERSION=v0.60.0
+ARG X_CRYPTO_VERSION=v0.61.0
 # renovate: datasource=go depName=go.opentelemetry.io/otel/sdk/log
 ARG OTEL_SDK_LOG_VERSION=v1.48.0
 # renovate: datasource=go depName=github.com/smallstep/certificates
