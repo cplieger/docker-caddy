@@ -1,7 +1,7 @@
 # check=error=true
 ARG CADDY_WORKDIR=/srv
 
-FROM caddy:2.11-builder@sha256:cda07fe9d82728c7ac44d844306d435e98131423dc7b114f05a8a8ecfff94707 AS base
+FROM caddy:2.11-builder@sha256:8e55b867a920d1aa86d7889e73a4e06740443d6d8d7c85580f648af860c6169c AS base
 ENV GOTOOLCHAIN=auto
 
 FROM base AS builder
@@ -18,9 +18,9 @@ COPY scripts/collect-licenses.sh /usr/local/bin/collect-licenses.sh
 # Once the build resolves a module at its ARG's version or newer without the pin (Caddy or a plugin requires it), delete
 # that ARG and its --with. A pin below Caddy's own requirement makes xcaddy's go get fail rather than downgrade Caddy.
 # renovate: datasource=go depName=golang.org/x/net
-ARG X_NET_VERSION=v0.64.0
+ARG X_NET_VERSION=v0.65.0
 # renovate: datasource=go depName=golang.org/x/crypto
-ARG X_CRYPTO_VERSION=v0.60.0
+ARG X_CRYPTO_VERSION=v0.61.0
 # renovate: datasource=go depName=go.opentelemetry.io/otel/sdk/log
 ARG OTEL_SDK_LOG_VERSION=v1.48.0
 # renovate: datasource=go depName=github.com/smallstep/certificates
@@ -67,7 +67,7 @@ RUN --mount=type=cache,target=/go/pkg/mod \
     && GOFLAGS=-mod=mod go get "github.com/cplieger/go/health/v2/probe/cmd/probe@${HEALTH_PROBE_VERSION}" \
     && sh /usr/local/bin/collect-licenses.sh --name docker-caddy github.com/cplieger/go/health/v2/probe/cmd/probe
 
-FROM caddy:2.11@sha256:4851e54a46b206517c574821bb5cc67f170d2156041e9fbc4c9193b45e84a75b AS donor
+FROM caddy:2.11@sha256:ba5419d52b77fc3e52d78418342ed27f009d9d36dbae790d12a5dfbbde1b4ab7 AS donor
 
 FROM donor AS donor-contract
 ARG CADDY_WORKDIR
