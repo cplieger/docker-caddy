@@ -26,7 +26,7 @@ ARG OTEL_SDK_LOG_VERSION=v1.48.0
 # renovate: datasource=go depName=github.com/smallstep/certificates
 ARG SMALLSTEP_CERTIFICATES_VERSION=v0.30.3-0.20261105213751-6d5a251fbe01
 # renovate: datasource=go depName=github.com/klauspost/compress
-ARG KLAUSPOST_COMPRESS_VERSION=v1.20.2
+ARG KLAUSPOST_COMPRESS_VERSION=v1.21.0
 # XCADDY_SKIP_CLEANUP keeps the generated build module so its dependency graph can be walked
 # after the build: xcaddy builds outside any module of ours, and the license tree has to
 # come from the module set that actually went into /usr/bin/caddy.
