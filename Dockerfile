@@ -10,13 +10,13 @@ COPY LICENSE NOTICE /src/
 COPY licenses/ /src/licenses/
 COPY scripts/collect-licenses.sh /usr/local/bin/collect-licenses.sh
 # Each ARG below raises a module above the version Caddy and the plugins require: x/net for CVE-2026-78669, -78663,
-# -97032, -78660 and -78659, x/crypto for GO-2026-5932, otel sdk/log for CVE-2026-128085 (it raises the otel sdk
-# and trace modules with it), and smallstep/certificates for GHSA-mgcc-cww5-fp2q, GHSA-4w3g-jfj2-cw2q and
-# GHSA-vvm8-gf78-28g4 in go-jose v3 (that revision drops go-jose v3, which has no patched version, and raises
-# go.step.sm/crypto to v0.92.0). Each --with blank-imports a package Caddy already links. The pins go before the plugins:
-# xcaddy runs one go get per --with in flag order, so a pin after a plugin that needs more would silently downgrade it.
-# Once the build resolves a module at its ARG's version or newer without the pin (Caddy or a plugin requires it), delete
-# that ARG and its --with. A pin below Caddy's own requirement makes xcaddy's go get fail rather than downgrade Caddy.
+# -97032, -78660 and -78659, x/crypto for GO-2026-5932, otel sdk/log for CVE-2026-128085 (it raises the otel sdk and
+# trace modules with it), smallstep/certificates for GHSA-mgcc-cww5-fp2q, GHSA-4w3g-jfj2-cw2q and GHSA-vvm8-gf78-28g4 in
+# go-jose v3 (that revision drops go-jose v3, which has no patched version, and raises go.step.sm/crypto to v0.92.0), and
+# klauspost/compress for CVE-2026-116591. Each --with blank-imports a package Caddy already links. The pins go before the
+# plugins: xcaddy runs one go get per --with in flag order, so a pin after a plugin that needs more would silently
+# downgrade it. Once Caddy or a plugin requires a module at its ARG's version or newer, delete that ARG and its --with. A
+# pin below Caddy's own requirement makes xcaddy's go get fail rather than downgrade Caddy.
 # renovate: datasource=go depName=golang.org/x/net
 ARG X_NET_VERSION=v0.65.0
 # renovate: datasource=go depName=golang.org/x/crypto
@@ -25,6 +25,8 @@ ARG X_CRYPTO_VERSION=v0.61.0
 ARG OTEL_SDK_LOG_VERSION=v1.48.0
 # renovate: datasource=go depName=github.com/smallstep/certificates
 ARG SMALLSTEP_CERTIFICATES_VERSION=v0.30.3-0.20261105213751-6d5a251fbe01
+# renovate: datasource=go depName=github.com/klauspost/compress
+ARG KLAUSPOST_COMPRESS_VERSION=v1.21.0
 # XCADDY_SKIP_CLEANUP keeps the generated build module so its dependency graph can be walked
 # after the build: xcaddy builds outside any module of ours, and the license tree has to
 # come from the module set that actually went into /usr/bin/caddy.
@@ -35,10 +37,11 @@ RUN --mount=type=cache,target=/go/pkg/mod \
         --with "golang.org/x/crypto/cryptobyte@${X_CRYPTO_VERSION}" \
         --with "go.opentelemetry.io/otel/sdk/log@${OTEL_SDK_LOG_VERSION}" \
         --with "github.com/smallstep/certificates/authority@${SMALLSTEP_CERTIFICATES_VERSION}" \
+        --with "github.com/klauspost/compress/zstd@${KLAUSPOST_COMPRESS_VERSION}" \
         --with github.com/caddy-dns/cloudflare@v0.2.4 \
         --with github.com/hslatman/caddy-crowdsec-bouncer/http@v0.15.1 \
     && set -- /tmp/buildenv_* && [ "$#" -eq 1 ] && [ -d "$1" ] \
-    && cp /src/LICENSE /src/NOTICE "$1"/ && cp -r /src/licenses "$1"/ \
+    && cp /src/LICENSE /src/NOTICE "$1"/ && cp -R /src/licenses "$1"/ \
     && sh /usr/local/bin/collect-licenses.sh --src "$1" --name docker-caddy . \
     && rm -rf "$1"
 
