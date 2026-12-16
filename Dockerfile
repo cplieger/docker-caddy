@@ -24,7 +24,7 @@ ARG X_CRYPTO_VERSION=v0.62.0
 # renovate: datasource=go depName=go.opentelemetry.io/otel/sdk/log
 ARG OTEL_SDK_LOG_VERSION=v1.48.0
 # renovate: datasource=go depName=github.com/smallstep/certificates
-ARG SMALLSTEP_CERTIFICATES_VERSION=v0.30.3-0.20261105213751-6d5a251fbe01
+ARG SMALLSTEP_CERTIFICATES_VERSION=v0.31.0
 # renovate: datasource=go depName=github.com/klauspost/compress
 ARG KLAUSPOST_COMPRESS_VERSION=v1.21.0
 # XCADDY_SKIP_CLEANUP keeps the generated build module so its dependency graph can be walked
