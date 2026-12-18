@@ -1,7 +1,7 @@
 # check=error=true
 ARG CADDY_WORKDIR=/srv
 
-FROM caddy:2.11-builder@sha256:8e55b867a920d1aa86d7889e73a4e06740443d6d8d7c85580f648af860c6169c AS base
+FROM caddy:2.11-builder@sha256:409a9e515de42fb07fda78ac23b0c37f75d6a039858c399cad3de5c1c97eeeeb AS base
 ENV GOTOOLCHAIN=auto
 
 FROM base AS builder
@@ -20,11 +20,11 @@ COPY scripts/collect-licenses.sh /usr/local/bin/collect-licenses.sh
 # renovate: datasource=go depName=golang.org/x/net
 ARG X_NET_VERSION=v0.65.0
 # renovate: datasource=go depName=golang.org/x/crypto
-ARG X_CRYPTO_VERSION=v0.61.0
+ARG X_CRYPTO_VERSION=v0.62.0
 # renovate: datasource=go depName=go.opentelemetry.io/otel/sdk/log
 ARG OTEL_SDK_LOG_VERSION=v1.48.0
 # renovate: datasource=go depName=github.com/smallstep/certificates
-ARG SMALLSTEP_CERTIFICATES_VERSION=v0.30.3-0.20261105213751-6d5a251fbe01
+ARG SMALLSTEP_CERTIFICATES_VERSION=v0.31.0
 # renovate: datasource=go depName=github.com/klauspost/compress
 ARG KLAUSPOST_COMPRESS_VERSION=v1.21.0
 # XCADDY_SKIP_CLEANUP keeps the generated build module so its dependency graph can be walked
@@ -58,7 +58,7 @@ RUN sh /tmp/tests/smoke.sh
 # Asserts the freshly built probe runs on this arch and exits 1 for an unreachable URL: non-zero is what the HEALTHCHECK below rests on, and 1 rather than the 2 Docker's contract reserves.
 FROM base AS probe-builder
 # renovate: datasource=go depName=github.com/cplieger/go/health/v2
-ARG HEALTH_PROBE_VERSION=v2.0.0
+ARG HEALTH_PROBE_VERSION=v2.0.1
 COPY LICENSE NOTICE /src/
 COPY scripts/collect-licenses.sh /usr/local/bin/collect-licenses.sh
 WORKDIR /src
