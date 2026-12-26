@@ -57,7 +57,7 @@ RUN sh /tmp/tests/smoke.sh
 
 FROM base AS probe-builder
 # renovate: datasource=go depName=github.com/cplieger/go/health/v2
-ARG HEALTH_PROBE_VERSION=v2.1.0-dev.15
+ARG HEALTH_PROBE_VERSION=v2.1.0-dev.16
 COPY LICENSE NOTICE /src/
 COPY scripts/collect-licenses.sh /usr/local/bin/collect-licenses.sh
 WORKDIR /src
