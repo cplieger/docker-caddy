@@ -119,7 +119,7 @@ When Caddy cannot start, the container exits with status 1 and restarts.
 - The container restarts with no error in the log. The Caddyfile is missing, unreadable or does not parse, and Caddy prints nothing ([caddyserver/caddy#7962](https://github.com/caddyserver/caddy/issues/7962)). Run `docker compose run --rm caddy caddy validate --config /etc/caddy/Caddyfile --adapter caddyfile` to see the cause.
 - The log shows `loading initial config`. A plugin refused its credential, or a port is in use. Check `.env` first.
 - A Caddyfile edit changes nothing. Run `docker kill -s USR1 caddy` to reload it. An editor that saves by renaming the file needs the folder mounted.
-- CrowdSec blocks nothing. ERROR lines from the `crowdsec` logger mean the bouncer cannot reach the LAPI at `api_url`. Otherwise, check that the site block has the `crowdsec` directive and that CrowdSec bans the address. For visitor addresses, the bouncer needs [`trusted_proxies`](docs/plugins.md#behind-another-proxy) behind Cloudflare's proxy and [`enable_ipv6`](docs/plugins.md#visitors-over-ipv6) over IPv6.
+- CrowdSec blocks nothing. ERROR lines from the `crowdsec` logger mean the bouncer cannot reach the LAPI at `api_url`. Otherwise, check that the site block has the `crowdsec` directive and that CrowdSec bans the address. For visitor addresses, the bouncer needs [`trusted_proxies`](docs/plugins.md#behind-another-proxy) behind Cloudflare and [`enable_ipv6`](docs/plugins.md#visitors-over-ipv6) for direct IPv6.
 
 ## Monitoring
 

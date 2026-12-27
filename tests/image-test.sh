@@ -16,7 +16,7 @@ NET6=2001:db8:25::
 FIXTURE=$(mktemp -d)
 
 compose() {
-  docker compose -p "$ID" -f compose.yaml -f "$FIXTURE/compose.yaml" "$@"
+  docker compose --env-file /dev/null -p "$ID" -f compose.yaml -f "$FIXTURE/compose.yaml" "$@"
 }
 
 # shellcheck disable=SC2329  # invoked indirectly via the EXIT trap
