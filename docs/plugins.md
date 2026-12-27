@@ -19,6 +19,18 @@ This image builds in the plugin's HTTP handler only. The plugin's AppSec handler
 
 The bouncer checks the client address Caddy records for each request. By default that is the address of the direct connection. Behind Cloudflare's proxy or another proxy, that address belongs to the proxy, so the bouncer never checks the visitor's address. Set Caddy's [`trusted_proxies`](https://caddyserver.com/docs/caddyfile/options#trusted-proxies) server option to the proxy's address ranges, and Caddy then reads the client address from the `X-Forwarded-For` header. Caddy's documentation recommends `trusted_proxies_strict` behind Cloudflare too. This image has no module that fetches Cloudflare's address ranges, so copy them from [Cloudflare's IP list](https://www.cloudflare.com/ips/) into `trusted_proxies static`.
 
+### Visitors over IPv6
+
+The bouncer can only block the address Docker shows Caddy. Docker creates its networks without IPv6 by default, and there Caddy sees every visitor over IPv6 under the network's gateway address, such as `172.18.0.1`. CrowdSec then blocks none of these visitors, or all of them at once. With `enable_ipv6: true`, as in the example, Caddy sees each visitor's own address. If you put Caddy in a network of your own, set it there too.
+
+This needs Docker Engine 27 or later, which gives the network an IPv6 range by itself. With an older Docker, delete the `networks` block and publish every port on IPv4 only, such as `"0.0.0.0:443:443"`. If IPv6 is turned off on your host and Docker refuses to create the network, do the same.
+
+A network that exists does not change by itself. After you add the setting, run `docker compose down`, then `docker compose up -d`. Then this command must print an IPv6 address:
+
+```sh
+docker inspect -f '{{range .NetworkSettings.Networks}}{{.GlobalIPv6Address}}{{end}}' caddy
+```
+
 ### It only enforces
 
 The bouncer pulls the active decision list from the LAPI and blocks IP addresses. It does not run the CrowdSec engine, create alerts or touch the engine's database, so a healthy bouncer says nothing about whether CrowdSec detects anything. The engine and its database run separately, so configure them with [CrowdSec's database guidance](https://docs.crowdsec.net/docs/configuration/crowdsec_configuration/#use_wal). For an SQLite database that is not on a network share, CrowdSec recommends `use_wal: true`.

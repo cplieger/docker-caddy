@@ -19,3 +19,9 @@ services:
       # Before the first start, put your Caddyfile at ./caddy/Caddyfile. Mount the folder, not the file.
       - "./caddy:/etc/caddy:ro"
       - "./data:/data"  # certificates and ACME state, keep this folder
+
+networks:
+  default:
+    # Shows Caddy each IPv6 visitor's own address, so CrowdSec can block them. Needs Docker 27 or later.
+    # With an older Docker, delete this block and put "0.0.0.0:" in front of each port.
+    enable_ipv6: true
