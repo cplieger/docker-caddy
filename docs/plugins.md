@@ -23,9 +23,9 @@ The bouncer checks the client address Caddy records for each request. By default
 
 The bouncer can only block the address Docker shows Caddy. Docker creates its networks without IPv6 by default, and there Caddy sees every visitor over IPv6 under the network's gateway address, such as `172.18.0.1`. CrowdSec then blocks none of these visitors, or all of them at once. With `enable_ipv6: true`, as in the example, Caddy sees each visitor's own address. If you put Caddy in a network of your own, set it there too.
 
-This needs Docker Engine 27 or later, which gives the network an IPv6 range by itself. With an older Docker, delete the `networks` block and publish every port on IPv4 only, such as `"0.0.0.0:443:443"`. If IPv6 is turned off on your host and Docker refuses to create the network, do the same.
+This needs Docker Engine 27 or later, which gives the network an IPv6 range by itself. If your Docker is older or refuses to create the network, remove the setting and publish every port on IPv4 only, as `"0.0.0.0:80:80"`, `"0.0.0.0:443:443"` and `"0.0.0.0:443:443/udp"`. Visitors then reach you over IPv4 only.
 
-A network that exists does not change by itself. After you add the setting, run `docker compose down`, then `docker compose up -d`. Then this command must print an IPv6 address:
+A network that exists does not change by itself. After you add the setting, run `docker compose down`, then `docker compose up -d`. This command must then print an IPv6 address. If it prints nothing or `invalid IP`, the network has no IPv6.
 
 ```sh
 docker inspect -f '{{range .NetworkSettings.Networks}}{{.GlobalIPv6Address}}{{end}}' caddy

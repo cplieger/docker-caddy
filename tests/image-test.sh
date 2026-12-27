@@ -46,7 +46,7 @@ services:
   caddy:
     image: $IMAGE
     container_name: $ID
-    restart: "no"
+    environment: !reset null
     ports: !override
       - "$PORT:80"
     volumes: !override
@@ -58,7 +58,6 @@ client=$(awk '$1 == "FROM" && $2 ~ /^caddy:/ && $4 == "donor" { print $2 }' Dock
 [ -n "$client" ] || fail 'the Dockerfile names no donor image'
 
 docker network create --ipv6 --subnet "$NET6/64" \
-  -o com.docker.network.bridge.gateway_mode_ipv4=routed \
   -o com.docker.network.bridge.gateway_mode_ipv6=routed "$ID-net" >/dev/null
 compose up -d
 for _ in $(seq 1 30); do

@@ -22,6 +22,6 @@ services:
 
 networks:
   default:
-    # Shows Caddy each IPv6 visitor's own address, so CrowdSec can block them. Needs Docker 27 or later.
-    # With an older Docker, delete this block and put "0.0.0.0:" in front of each port.
+    # Lets CrowdSec block IPv6 visitors, because Caddy sees their own address. Needs Docker 27 or later.
+    # If yours is older or refuses the network, delete this block and put "0.0.0.0:" before each port.
     enable_ipv6: true
