@@ -53,6 +53,12 @@ services:
       # Before the first start, put your Caddyfile at ./caddy/Caddyfile. Mount the folder, not the file.
       - "./caddy:/etc/caddy:ro"
       - "./data:/data"  # certificates and ACME state, keep this folder
+
+networks:
+  default:
+    # Lets CrowdSec block IPv6 visitors, because Caddy sees their own address. Needs Docker 27 or later.
+    # If yours is older or refuses the network, delete this block and put "0.0.0.0:" before each port.
+    enable_ipv6: true
 ```
 
 1. In the folder that holds `compose.yaml`, run `mkdir caddy`.
@@ -113,7 +119,7 @@ When Caddy cannot start, the container exits with status 1 and restarts.
 - The container restarts with no error in the log. The Caddyfile is missing, unreadable or does not parse, and Caddy prints nothing ([caddyserver/caddy#7962](https://github.com/caddyserver/caddy/issues/7962)). Run `docker compose run --rm caddy caddy validate --config /etc/caddy/Caddyfile --adapter caddyfile` to see the cause.
 - The log shows `loading initial config`. A plugin refused its credential, or a port is in use. Check `.env` first.
 - A Caddyfile edit changes nothing. Run `docker kill -s USR1 caddy` to reload it. An editor that saves by renaming the file needs the folder mounted.
-- CrowdSec blocks nothing. ERROR lines from the `crowdsec` logger mean the bouncer cannot reach the LAPI at `api_url`. Otherwise, check that the site block has the `crowdsec` directive and that CrowdSec bans the address. Behind Cloudflare's proxy, set [`trusted_proxies`](docs/plugins.md#behind-another-proxy) so the bouncer sees visitor addresses.
+- CrowdSec blocks nothing. ERROR lines from the `crowdsec` logger mean the bouncer cannot reach the LAPI at `api_url`. Otherwise, check that the site block has the `crowdsec` directive and that CrowdSec bans the address. For visitor addresses, the bouncer needs [`trusted_proxies`](docs/plugins.md#behind-another-proxy) behind Cloudflare and [`enable_ipv6`](docs/plugins.md#visitors-over-ipv6) for direct IPv6.
 
 ## Monitoring
 
