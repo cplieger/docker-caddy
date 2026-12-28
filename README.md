@@ -35,7 +35,7 @@ The image is on GitHub Container Registry and on Docker Hub as `cplieger/docker-
 ```yaml
 services:
   caddy:
-    image: ghcr.io/cplieger/docker-caddy:latest
+    image: ghcr.io/cplieger/docker-caddy:v2
     container_name: caddy
     restart: unless-stopped
 
@@ -77,7 +77,7 @@ networks:
 
 Run `docker logs caddy`. You should see `serving initial configuration`. If you see `loading initial config` followed by an error, a value in `.env` is missing or wrong, or a port is already in use.
 
-The [tags](https://github.com/cplieger/docs/blob/main/docs/images.md#which-tag-to-use) are `latest`, `vX`, `vX.Y` and `vX.Y.Z`. They count this image's releases and do not match Caddy's version numbers. Renovate updates Caddy and both plugins, and [What the image contains](docs/hardening.md#what-the-image-contains) lists every pinned dependency. To see the Caddy version a tag carries, run `docker run --rm ghcr.io/cplieger/docker-caddy:latest caddy version`. To see the plugin versions, run `docker run --rm ghcr.io/cplieger/docker-caddy:latest caddy list-modules --skip-standard --versions`.
+The [tags](https://github.com/cplieger/docs/blob/main/docs/images.md#which-tag-to-use) are `latest`, `vX`, `vX.Y` and `vX.Y.Z`. They count this image's releases and do not match Caddy's version numbers. Renovate updates Caddy and both plugins, and [What the image contains](docs/hardening.md#what-the-image-contains) lists every pinned dependency. To see the Caddy version a tag carries, run `docker run --rm ghcr.io/cplieger/docker-caddy:v2 caddy version`. To see the plugin versions, run `docker run --rm ghcr.io/cplieger/docker-caddy:v2 caddy list-modules --skip-standard --versions`.
 
 ## Configuration reference
 
