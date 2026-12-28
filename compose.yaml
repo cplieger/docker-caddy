@@ -1,7 +1,7 @@
 # Example compose for docker-caddy. See the README for all configuration options and hardening.
 services:
   caddy:
-    image: ghcr.io/cplieger/docker-caddy:latest
+    image: ghcr.io/cplieger/docker-caddy:v2
     container_name: caddy
     restart: unless-stopped
 
