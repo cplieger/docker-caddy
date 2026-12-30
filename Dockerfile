@@ -11,7 +11,7 @@ COPY licenses/ /src/licenses/
 COPY scripts/collect-licenses.sh /usr/local/bin/collect-licenses.sh
 # Each ARG below raises a module above the version Caddy and the plugins require: x/net for CVE-2026-78669, -78663,
 # -97032, -78660 and -78659, x/crypto for GO-2026-5932, otel autoexport for CVE-2026-128085, -162186, -162188 and
-# -162195 (it raises the otel sdk and every exporter with it), smallstep/certificates for GHSA-mgcc-cww5-fp2q,
+# -162195 (it raises the otel sdk and the OTLP exporters with it), smallstep/certificates for GHSA-mgcc-cww5-fp2q,
 # GHSA-4w3g-jfj2-cw2q and GHSA-vvm8-gf78-28g4 in go-jose v3 (that revision drops go-jose v3, which has no patched
 # version, and raises go.step.sm/crypto with it), and klauspost/compress for CVE-2026-116591. Each --with blank-imports
 # a package Caddy already links. The pins go before the plugins: xcaddy runs one go get per --with in flag order, so a
