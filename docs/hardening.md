@@ -29,7 +29,7 @@ The runtime is `gcr.io/distroless/static`, built on Debian. It has no shell and 
 | distroless/static, the runtime base | [gcr.io/distroless](https://github.com/GoogleContainerTools/distroless) |
 | caddy-dns/cloudflare | [GitHub](https://github.com/caddy-dns/cloudflare) |
 | caddy-crowdsec-bouncer | [GitHub](https://github.com/hslatman/caddy-crowdsec-bouncer) |
-| health, the probe binary | [GitHub](https://github.com/cplieger/go/tree/main/health) |
+| health, the probe binary | [GitHub](https://github.com/cplieger/go/tree/dev/health) |
 
 The license text of every bundled component is in the image under `/usr/share/licenses/`.
 
