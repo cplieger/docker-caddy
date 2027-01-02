@@ -1,5 +1,11 @@
 # docker-caddy
 
+> **This repository is archived.** Consider [Caddy's own image](https://hub.docker.com/_/caddy). It reads the same Caddyfile, but for the two plugins. For wildcard and LAN-only certificates, a program such as [lego](https://github.com/go-acme/lego) proves your domain through your DNS provider, and Caddy reads the files with its `tls` directive.
+>
+> If you want to keep a plugin, build your own image with [caddy-dns/cloudflare](https://github.com/caddy-dns/cloudflare) or [caddy-crowdsec-bouncer](https://github.com/hslatman/caddy-crowdsec-bouncer). The page of Caddy's image shows how, under "Adding custom Caddy modules".
+>
+> The images can still be pulled, but they get no more updates. A proxy is the first thing a stranger reaches, so change soon. This page describes version 2.9, which exists only as test versions. `v2` and `latest` are version 2.8.8, and [its own page](https://github.com/cplieger/docker-caddy/blob/main/README.md) fits them.
+
 [![Image Size](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/cplieger/docker-caddy/badges/size.json)](https://github.com/cplieger/docker-caddy/pkgs/container/docker-caddy) [![Platforms](https://img.shields.io/badge/platforms-amd64%20%7C%20arm64-blue)](https://github.com/cplieger/docker-caddy/pkgs/container/docker-caddy) [![built from: caddy-builder](https://img.shields.io/badge/built%20from-caddy--builder-1F88C0?logo=caddy)](https://github.com/cplieger/docker-caddy/blob/main/Dockerfile) [![runtime: distroless/static](https://img.shields.io/badge/runtime-distroless%2Fstatic-blue)](https://github.com/cplieger/docker-caddy/blob/main/Dockerfile) [![SBOM](https://img.shields.io/badge/SBOM-SPDX-1D4ED8)](https://github.com/cplieger/docker-caddy/releases)
 
 <!-- hub-overview BEGIN -->
