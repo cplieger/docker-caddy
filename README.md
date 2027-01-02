@@ -1,5 +1,18 @@
 # docker-caddy
 
+> **This repository is archived.** Consider [Caddy's own image](https://hub.docker.com/_/caddy). It takes the same folders and ports, and your Caddyfile once the lines of the two plugins are out. With one of them left, Caddy does not start.
+>
+> - **Certificates through DNS:** let a program such as [lego](https://github.com/go-acme/lego) get your wildcard and LAN-only certificates through your DNS provider, and mount its folder, for example at `/certs`. In place of each whole `tls` block with `dns cloudflare`, write `tls /certs/<name>.crt /certs/<name>.key`. After each renewal run `docker exec caddy caddy reload --config /etc/caddy/Caddyfile --force`, or Caddy goes on with the old certificate. lego's deploy hook can do that when lego runs on the host. Watch the end date of your certificates from outside.
+> - **CrowdSec:** take out the `crowdsec` block, `order crowdsec first` and each `crowdsec` line. Caddy's own image does not block the addresses that CrowdSec bans.
+> - **Health check:** Caddy's own image has none, and no `/probe`. Add `wget -q --spider http://127.0.0.1:2019/config/` as the health check in your compose file, every 30 seconds.
+> - **Alert rules:** those in `alerts/` go on working with that health check, but for `CaddyCertManagementFailing`, `CaddyCrowdSecLAPIFailing` and `CaddyCrowdSecLAPIPollFailed`.
+>
+> Before you change the image, try your Caddyfile: `docker run --rm -v ./caddy:/etc/caddy:ro -v ./certs:/certs:ro caddy:2 caddy validate --config /etc/caddy/Caddyfile`.
+>
+> If you want to keep a plugin, build your own image with [caddy-dns/cloudflare](https://github.com/caddy-dns/cloudflare) or [caddy-crowdsec-bouncer](https://github.com/hslatman/caddy-crowdsec-bouncer). The page of Caddy's image shows how, under "Adding custom Caddy modules".
+>
+> The images can still be pulled, but they get no more updates. A proxy is the first thing a stranger reaches, so change soon. This page describes version 2.9, which exists only as test versions. `v2` and `latest` are version 2.8.8, and [its own page](https://github.com/cplieger/docker-caddy/blob/main/README.md) fits them.
+
 [![Image Size](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/cplieger/docker-caddy/badges/size.json)](https://github.com/cplieger/docker-caddy/pkgs/container/docker-caddy) [![Platforms](https://img.shields.io/badge/platforms-amd64%20%7C%20arm64-blue)](https://github.com/cplieger/docker-caddy/pkgs/container/docker-caddy) [![built from: caddy-builder](https://img.shields.io/badge/built%20from-caddy--builder-1F88C0?logo=caddy)](https://github.com/cplieger/docker-caddy/blob/main/Dockerfile) [![runtime: distroless/static](https://img.shields.io/badge/runtime-distroless%2Fstatic-blue)](https://github.com/cplieger/docker-caddy/blob/main/Dockerfile) [![SBOM](https://img.shields.io/badge/SBOM-SPDX-1D4ED8)](https://github.com/cplieger/docker-caddy/releases)
 
 <!-- hub-overview BEGIN -->
