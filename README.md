@@ -1,8 +1,12 @@
 # docker-caddy
 
-> **This repository is archived.** Consider [Caddy's own image](https://hub.docker.com/_/caddy). It reads the same Caddyfile, but for the two plugins. For wildcard and LAN-only certificates, a program such as [lego](https://github.com/go-acme/lego) proves your domain through your DNS provider, and Caddy reads the files with its `tls` directive.
+> **This repository is archived.** Consider [Caddy's own image](https://hub.docker.com/_/caddy). It takes the same Caddyfile, folders and ports. Three things differ:
 >
-> If you want to keep a plugin, build your own image with [caddy-dns/cloudflare](https://github.com/caddy-dns/cloudflare) or [caddy-crowdsec-bouncer](https://github.com/hslatman/caddy-crowdsec-bouncer). The page of Caddy's image shows how, under "Adding custom Caddy modules".
+> - **Certificates through DNS:** let a program such as [lego](https://github.com/go-acme/lego) get your wildcard and LAN-only certificates through your DNS provider, and name the files in Caddy's `tls` directive. Have lego run `caddy reload --force` after each renewal, or Caddy goes on with the old certificate.
+> - **CrowdSec:** Caddy's own image does not block the addresses that CrowdSec bans.
+> - **Health check:** Caddy's own image has none. In your compose file, `wget -q --spider http://127.0.0.1:2019/config/` asks the same address as the check of this image.
+>
+> If you want to keep a plugin, build your own image with [caddy-dns/cloudflare](https://github.com/caddy-dns/cloudflare) or [caddy-crowdsec-bouncer](https://github.com/hslatman/caddy-crowdsec-bouncer). The page of Caddy's image shows how, under "Adding custom Caddy modules". The alert rules in `alerts/` go on working, but for those on a job that Caddy no longer does.
 >
 > The images can still be pulled, but they get no more updates. A proxy is the first thing a stranger reaches, so change soon. This page describes version 2.9, which exists only as test versions. `v2` and `latest` are version 2.8.8, and [its own page](https://github.com/cplieger/docker-caddy/blob/main/README.md) fits them.
 
